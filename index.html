@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit · 工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span><span>orbit</span></div>
+        <div class="workspace-switcher"><span class="avatar avatar-purple">L</span><span>Lin 的工作区</span><span class="chevron">⌄</span></div>
+        <nav class="main-nav">
+          <p class="nav-label">工作台</p>
+          <button class="nav-item active" data-view="overview"><span>⌂</span>概览</button>
+          <button class="nav-item" data-view="calendar"><span>◫</span>日程表</button>
+          <button class="nav-item" data-view="crm"><span>♧</span>客户管理</button>
+          <button class="nav-item" data-view="knowledge"><span>▤</span>知识库</button>
+          <p class="nav-label nav-label-spaced">快捷入口</p>
+          <button class="nav-item" data-filter="today"><span class="dot dot-blue"></span>今日待办 <b class="count">4</b></button>
+          <button class="nav-item" data-filter="priority"><span class="dot dot-red"></span>重要客户 <b class="count">3</b></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="storage"><div class="storage-head"><span>工作区容量</span><span>68%</span></div><div class="progress"><i></i></div><small>6.8 GB / 10 GB</small></div>
+          <button class="nav-item settings"><span>⚙</span>设置</button>
+            <button class="nav-item theme-toggle" id="theme-toggle"><span>◐</span>外观主题 <small>可切换</small></button>
+          <div class="profile"><span class="avatar avatar-green">L</span><div><strong>Lin Zhang</strong><small>产品顾问</small></div><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb"><span class="muted">工作台</span><span>/</span><strong id="page-title">概览</strong></div>
+          <div class="top-actions"><button class="icon-button" id="search-btn">⌕</button><button class="icon-button">◔</button><button class="help-btn">?</button><button class="primary-btn" id="quick-add">＋ 新建</button></div>
+        </header>
+
+        <section id="overview-view" class="view active-view">
+          <div class="welcome-row"><div><p class="eyebrow">星期三，2024年 6月 12日</p><h1>早上好，Lin <span>👋</span></h1><p class="subtle">今天有 4 件待办，2 个客户需要跟进。</p></div><button class="date-pill" id="open-calendar">◷ 今天 · 6月12日</button></div>
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-icon blue">◫</div><div><p>本周会议</p><strong>08</strong><span class="trend up">↑ 12%</span></div><div class="sparkline blue-line"></div></div>
+            <div class="stat-card"><div class="stat-icon orange">♧</div><div><p>活跃客户</p><strong>24</strong><span class="trend up">↑ 8%</span></div><div class="sparkline orange-line"></div></div>
+            <div class="stat-card"><div class="stat-icon purple">▤</div><div><p>知识条目</p><strong>136</strong><span class="trend up">↑ 5%</span></div><div class="sparkline purple-line"></div></div>
+            <div class="stat-card"><div class="stat-icon green">✓</div><div><p>完成率</p><strong>76%</strong><span class="trend down">↓ 3%</span></div><div class="sparkline green-line"></div></div>
+          </div>
+          <div class="focus-grid">
+            <div class="panel capture-panel">
+              <div class="panel-head"><div><h2>随手记</h2><p>把脑海里的事情先放下来</p></div><span class="capture-kbd">⌘ K</span></div>
+              <div class="capture-box"><textarea id="quick-capture" placeholder="例如：明天提醒我给客户发方案更新…"></textarea><button id="capture-submit" class="primary-btn">记录</button></div>
+              <div class="capture-suggestions"><button data-capture="今天完成了 ">✦ 完成记录</button><button data-capture="提醒我 ">◷ 添加提醒</button><button data-capture="我想学习 ">＋ 新计划</button></div>
+            </div>
+            <div class="panel ai-panel">
+              <div class="panel-head"><div><h2><span class="ai-spark">✦</span> Orbit AI</h2><p>你的工作助理</p></div><span class="online-dot">在线</span></div>
+              <div class="ai-message">嗨 Lin，我可以帮你安排待办、记录进度，或者总结这周的节奏。试试问我：<strong>“我这周的客户跟进怎么样？”</strong></div>
+              <div class="ai-input"><input id="ai-input" placeholder="问问你的工作台..." /><button id="ai-send">↑</button></div>
+            </div>
+          </div>
+          <div class="panel progress-panel">
+            <div class="panel-head"><div><h2>工作进度</h2><p>今天 · 6月12日</p></div><div class="period-tabs"><button class="active">今天</button><button>本周</button><button>本月</button></div></div>
+            <div class="progress-grid" id="progress-grid"></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel calendar-panel"><div class="panel-head"><div><h2>本周日程</h2><p>6月 10日 – 6月 16日</p></div><button class="text-btn" data-view="calendar">查看全部 →</button></div><div id="week-agenda" class="agenda-list"></div></div>
+            <div class="panel tasks-panel"><div class="panel-head"><div><h2>今日待办</h2><p>还有 4 项任务</p></div><button class="add-round" id="add-task">＋</button></div><div id="task-list"></div></div>
+          </div>
+          <div class="dashboard-grid lower"><div class="panel"><div class="panel-head"><div><h2>客户动态</h2><p>最近 7 天</p></div><button class="text-btn" data-view="crm">客户列表 →</button></div><div id="activity-list" class="activity-list"></div></div><div class="panel tips-panel"><div class="panel-head"><div><h2>灵感角</h2><p>来自你的知识库</p></div><span class="spark">✦</span></div><div class="tip-card"><span class="tag">产品策略</span><h3>“先定义问题，再讨论方案。”</h3><p>一条来自《用户访谈方法论》的笔记</p><button class="text-btn" data-view="knowledge">打开知识库 →</button></div></div></div>
+        </section>
+
+        <section id="calendar-view" class="view"><div class="view-heading"><div><p class="eyebrow">安排你的节奏</p><h1>日程表</h1></div><div class="heading-actions"><button class="outline-btn" id="today-btn">今天</button><button class="primary-btn" id="add-event">＋ 新建日程</button></div></div><div class="calendar-layout"><div class="panel month-panel"><div class="month-header"><button class="icon-button" id="prev-month">‹</button><h2 id="month-label">2024年6月</h2><button class="icon-button" id="next-month">›</button><button class="text-btn" id="month-today">今天</button></div><div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="month-grid" class="month-grid"></div></div><div class="panel side-agenda"><div class="panel-head"><div><h2 id="selected-date">6月12日 · 星期三</h2><p id="selected-count">2 个安排</p></div><button class="add-round" id="side-add">＋</button></div><div id="day-agenda" class="agenda-list"></div></div></div></section>
+
+        <section id="crm-view" class="view"><div class="view-heading"><div><p class="eyebrow">关系管理</p><h1>客户管理</h1></div><button class="primary-btn" id="add-contact">＋ 添加客户</button></div><div class="crm-summary"><div><span>全部客户</span><strong>24</strong></div><div><span>本月新增</span><strong>06</strong></div><div><span>待跟进</span><strong class="orange-text">08</strong></div><div><span>成交金额</span><strong>¥ 286,400</strong></div></div><div class="panel crm-panel"><div class="toolbar"><div class="search-box">⌕<input id="contact-search" placeholder="搜索姓名、公司或标签..." /></div><div class="filter-group"><button class="filter-btn active" data-status="all">全部</button><button class="filter-btn" data-status="active">跟进中</button><button class="filter-btn" data-status="won">已成交</button><button class="filter-btn" data-status="paused">已暂停</button></div></div><div class="table-wrap"><table><thead><tr><th>客户</th><th>公司</th><th>状态</th><th>最近联系</th><th>负责人</th><th></th></tr></thead><tbody id="contact-table"></tbody></table></div></div></section>
+
+        <section id="knowledge-view" class="view"><div class="view-heading"><div><p class="eyebrow">把经验留下来</p><h1>知识库</h1></div><button class="primary-btn" id="add-note">＋ 新建笔记</button></div><div class="knowledge-layout"><div class="panel knowledge-nav"><div class="knowledge-search">⌕<input placeholder="搜索知识..." id="note-search" /></div><div class="collection active"><span>▤</span>全部笔记 <b>136</b></div><div class="collection"><span>☆</span>我的收藏 <b>12</b></div><p class="nav-label">收藏夹</p><div class="collection"><span class="folder blue-folder"></span>产品策略 <b>28</b></div><div class="collection"><span class="folder orange-folder"></span>客户洞察 <b>34</b></div><div class="collection"><span class="folder purple-folder"></span>工作方法 <b>19</b></div><button class="new-folder">＋ 新建收藏夹</button></div><div id="notes-grid" class="notes-grid"></div></div></section>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="modal-backdrop"><div class="modal" id="modal"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
